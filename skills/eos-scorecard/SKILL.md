@@ -4,7 +4,7 @@ description: Use when defining Scorecard measurables, logging weekly numbers, ex
 license: MIT
 metadata:
   package: ghost-hosts-eos-agent
-  version: 1.0.0
+  version: 1.1.0
   updated: 2026-12-01
 file-access: [data/scorecard/, templates/scorecard-metrics.md, templates/scorecard-week.md, data/accountability.md, data/issues/open/]
 ---

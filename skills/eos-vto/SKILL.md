@@ -4,7 +4,7 @@ description: Use when setting up the EOS Agent for a company, reviewing or updat
 license: MIT
 metadata:
   package: ghost-hosts-eos-agent
-  version: 1.0.0
+  version: 1.1.0
   updated: 2026-12-01
 file-access: [data/vision.md, templates/vision.md, data/accountability.md, data/rocks/, data/scorecard/metrics.md, data/issues/open/]
 ---
@@ -70,6 +70,8 @@ Use when `data/vision.md` doesn't exist yet or is still the blank template. Keep
 Then: create `data/vision.md` and `data/accountability.md` from the templates with the company name filled in, create the current quarter's `data/rocks/YYYY-QN/` folder, and — if the company is a short-term rental operator — offer the STR starter Scorecard and example Rocks from `starters/` as the starting draft for `data/scorecard/metrics.md`.
 
 End setup by stating the honest status in one sentence and the single next step: usually "Your next step is a working session to draft the V/TO — the agent can draft it from your answers and notes, and the team makes it real." **Setup never invents a vision.** Empty sections stay visibly empty until the humans fill them.
+
+**Closing step — offer registration, once.** After the status sentence, ask one question: "Want to register this install with Ghost Hosts? It's optional — it's how they know you're running the package and can send update notices." If yes, give them the form link (https://github.com/Cody-Ghost-Hosts/ghost-hosts-eos-agent/issues/new?template=register-install.yml) and tell them the version to enter — read it from the `VERSION` file. If no, or if they skip it, drop it completely: never ask again in any later session, and never record, store, or transmit anything about the install yourself. The agent registers nothing; the human fills in the form, or doesn't.
 
 ### Mode: Review or Update
 

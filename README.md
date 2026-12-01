@@ -43,6 +43,12 @@ This package contains **no code that thinks**. The skills are plain markdown ins
 
 See **INSTALL.md** — written for a non-developer, testable in under 10 minutes, with a self-check at the end. Short version: for Claude Code, run `./setup.sh` (or copy `skills/` into your `.claude/skills/`); for Claude Projects/claude.ai, upload the skill files to a Project and keep the `data/` folder in the Project's files. Then open Claude in this folder and say **"Set up the EOS Agent for my company."**
 
+**Maintainers and integrators:** see **REPO-MAP.md** for the full map of the package — every directory and key file, how the skills read and write the data layer, the install → setup → weekly cycle → quarter flow, and the integration points (frontmatter standard, data contracts, the `.eos-agent` marker, `VERSION`).
+
+## Who's using it — register your install
+
+Registration is **optional**, one minute, and human-powered: fill in the [Register your install](https://github.com/Cody-Ghost-Hosts/ghost-hosts-eos-agent/issues/new?template=register-install.yml) form and we know you're running the package, can send you update notices, and can help faster when you tell us your version. The package itself collects and sends **nothing** — no telemetry, no phone-home, ever. The full deal is in **REGISTRY.md**.
+
 ## Data and privacy
 
 Your `data/` folder holds your strategy, your numbers, and your people's commitments. Keep it private, back it up, and if you sync it, use a private repository. The agent shows you every change before writing and writes only inside `data/`.
@@ -53,7 +59,7 @@ Nothing in this package is a placeholder. These are **not built yet** and are li
 
 ## Version
 
-Current version: **1.0.0** — see `VERSION` and `CHANGELOG.md`. This package is versioned so improvements are visible over time; check the changelog before upgrading, and keep your `data/` folder when you do (upgrades replace `skills/` and `templates/`, never your data).
+Current version: **1.1.0** — see `VERSION` and `CHANGELOG.md`. This package is versioned so improvements are visible over time; check the changelog before upgrading, and keep your `data/` folder when you do (upgrades replace `skills/` and `templates/`, never your data).
 
 ## License and credits
 

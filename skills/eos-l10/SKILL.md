@@ -4,7 +4,7 @@ description: Use when prepping, running, or capturing a Level 10 (L10) weekly le
 license: MIT
 metadata:
   package: ghost-hosts-eos-agent
-  version: 1.0.0
+  version: 1.1.0
   updated: 2026-12-01
 file-access: [data/meetings/l10/, templates/l10-meeting.md, data/scorecard/weeks/, data/rocks/, data/issues/open/, data/todos/, data/accountability.md]
 ---

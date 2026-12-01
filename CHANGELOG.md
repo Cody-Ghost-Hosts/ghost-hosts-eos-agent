@@ -2,6 +2,13 @@
 
 All notable changes to the Ghost Hosts EOS Agent. Versions follow semantic versioning: the package improves over time, and this file is the visible record of that.
 
+## [1.1.0] — 2026-12-01
+
+### Added
+- **Repo map** (`REPO-MAP.md`): the whole package mapped in one file — every directory and key file, the per-skill read/write table for the data layer, the install → setup → weekly cycle → quarter-end flow, and the integration points for other tools (skill frontmatter standard, markdown + YAML data contracts per file type, the `.eos-agent` marker, the `VERSION` file). Linked from the README.
+- **Opt-in install registration**: a GitHub issue form (`.github/ISSUE_TEMPLATE/register-install.yml`, "Register your install") so operators can tell Ghost Hosts they're running the package — name, company, optional unit count, package version, optional plans, and an explicit consent checkbox for being listed and contacted about updates. `REGISTRY.md` states the deal plainly: registration is optional, it is how Ghost Hosts knows who is running the package, and **the package itself collects and sends nothing** — no telemetry, no phone-home code, no tracking scripts.
+- `INSTALL.md` gains the optional final step ("Register your install"), and the setup interview in `eos-vto` now closes by offering registration once — the agent asks once, never nags, and records nothing itself.
+
 ## [1.0.0] — 2026-12-01
 
 First release. Built by Get Ghost Hosts LLC.

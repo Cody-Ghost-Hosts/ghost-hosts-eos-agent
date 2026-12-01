@@ -1,0 +1,54 @@
+name: Register your install
+description: Tell Ghost Hosts you're running the EOS Agent package — optional, one minute, gets you update notices.
+title: "Install registration: [Company]"
+labels: ["registration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for registering. This is optional and always will be — the package collects and sends nothing on its own (see REGISTRY.md). Everything below is typed by you, here, on purpose.
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+      placeholder: e.g., Ramin Roudi
+    validations:
+      required: true
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      placeholder: e.g., Sway Vacation Rental Management
+    validations:
+      required: true
+  - type: input
+    id: units
+    attributes:
+      label: Number of units / properties (optional)
+      description: Rough is fine. Helps us understand who's using the package at what scale.
+      placeholder: e.g., 54
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      description: Open the VERSION file in your copy of the package and copy the number exactly (for example, 1.1.0). If you installed from a zip or a folder someone sent you, VERSION is in the package root, next to README.md.
+      placeholder: e.g., 1.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: plans
+    attributes:
+      label: How do you plan to use it? (optional)
+      description: Scorecard first? Full L10 cadence? A single department? Anything you're hoping it fixes.
+      placeholder: e.g., Weekly Scorecard and L10 for a 5-person leadership team.
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Listing and update consent
+      options:
+        - label: You may list my company as a user of the Ghost Hosts EOS Agent and contact me about package updates.
+          required: false

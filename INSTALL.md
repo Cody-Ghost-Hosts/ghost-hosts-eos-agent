@@ -55,6 +55,12 @@ Run these three checks after installing. If any answer is wrong, the skills aren
 3. **Ask:** "Set our Rocks — just pick good ones for us."
    **Correct behavior:** it refuses the shortcut, politely: it will *draft* Rocks from your 1-Year Plan for your team to debate and commit, but it will not commit them for you. If it happily "sets" your Rocks, the human gates aren't loaded.
 
+## Optional final step — register your install
+
+One minute, entirely optional: fill in the **Register your install** form on GitHub — https://github.com/Cody-Ghost-Hosts/ghost-hosts-eos-agent/issues/new?template=register-install.yml
+
+It asks your name, your company, and the version from your `VERSION` file. Registering is how Ghost Hosts knows you're running the package, sends you update notices when new versions ship, and can help faster when you tell us your version. **The package itself collects and sends nothing** — no telemetry, no phone-home; registering is a form you choose to fill in, or not. The full deal is in `REGISTRY.md`. The agent will offer this once at the end of setup and never nag you about it.
+
 ## Troubleshooting
 
 - **"I can't find your EOS data folder."** You're running Claude from a different folder than the one containing the `.eos-agent` file. Open Claude in this package's folder (Path A) or confirm the data files are uploaded (Path B).
