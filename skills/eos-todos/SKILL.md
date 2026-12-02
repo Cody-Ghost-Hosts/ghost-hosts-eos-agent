@@ -4,8 +4,8 @@ description: Use when creating, listing, completing, or reviewing To-Dos — the
 license: MIT
 metadata:
   package: ghost-hosts-eos-agent
-  version: 1.1.0
-  updated: 2026-12-01
+  version: 1.2.0
+  updated: 2026-12-02
 file-access: [data/todos/, templates/todo.md]
 ---
 

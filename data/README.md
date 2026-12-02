@@ -21,5 +21,7 @@ This folder is your company's EOS, as plain files. The skills in `../skills/` re
 - **One writer per file family.** Each skill writes only its own files and reads everyone else's. That keeps a single source of truth per tool.
 - **Show before write.** The agent shows you every change and writes only after you approve. If it ever doesn't, that's a bug — say so.
 - **The files are the truth.** If the agent's memory and a file disagree, the file wins. If two files disagree, that's an Issue.
+- **Facts live in one place.** The V/TO's 1-Year Plan measurables are canonical. Other files reference those numbers; they don't restate them. A restated number that disagrees with the canonical one is a conflict to reconcile, not a second truth.
+- **Blanks have names.** A Scorecard actual that isn't recorded is MISSING (and blocks the week from closing); a number whose source can't produce it yet is DARK, with its dependency named. Neither ever hides as an empty cell or a "No data" cell.
 - **Keep this folder private.** It holds your strategy, your numbers, and your people's commitments. If you sync it (git, a synced drive), use a private repository/folder.
 - **Back it up** the way you'd back up any business record.

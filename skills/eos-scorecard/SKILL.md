@@ -4,9 +4,9 @@ description: Use when defining Scorecard measurables, logging weekly numbers, ex
 license: MIT
 metadata:
   package: ghost-hosts-eos-agent
-  version: 1.1.0
-  updated: 2026-12-01
-file-access: [data/scorecard/, templates/scorecard-metrics.md, templates/scorecard-week.md, data/accountability.md, data/issues/open/]
+  version: 1.2.0
+  updated: 2026-12-02
+file-access: [data/scorecard/, templates/scorecard-metrics.md, templates/scorecard-week.md, data/accountability.md, data/issues/open/, CONNECTIONS.md]
 ---
 
 # eos-scorecard
@@ -20,6 +20,7 @@ Manage the weekly Scorecard — the 5–15 numbers that give an absolute pulse o
 - "How are our numbers?" or "scorecard trend"
 - "Show the scorecard" or "weekly numbers"
 - "Which numbers are off track?" or "why did that number move?"
+- "Run the self-check" or "check our scorecard data"
 - Any weekly Scorecard review (typically during the L10 meeting)
 
 ## The Canonical Rules (do not soften these)
@@ -28,6 +29,12 @@ Manage the weekly Scorecard — the 5–15 numbers that give an absolute pulse o
 - **Every measurable has exactly one owner and one weekly goal.** The goal is a number, not a range. Owners come from seats on the Accountability Chart (`data/accountability.md`).
 - **13 weeks visible at a glance.** The weekly file and every trend view show a rolling 13 weeks.
 - **Binary status. There is no yellow.** A measurable is `on_track` (met or beat the goal) or `off_track` (missed it). Binary drives clarity; "kind of on track" is how numbers die quietly.
+- **Status is computed, never typed.** The agent calculates status from the goal and the actual, every time. A status a human types into the table is not a status — if a recorded status disagrees with the computed one, the computed one wins and the disagreement is flagged. Nobody talks a number back on track.
+- **No silent blanks.** An actual that is not recorded is a named state, **MISSING**, and a week containing a MISSING row cannot be closed. A measurable whose source cannot produce the number yet is **DARK**: it shows as DARK with its dependency named (never "No data"), sits on the week file's Waiting On line, and is excluded from the on/off-track rollup until it lights up.
+- **Every measurable is typed and sourced.** Each one declares a type — `count`, `percent`, `currency`, `yes/no`, or `parts` (a pair stored as numerator and denominator, displayed computed) — and names one source system with a feed state (CONNECTED, MANUAL with a cadence, or DARK with its dependency and unblocking Rock). A count field takes a count; a ratio typed into it is rejected, with the reason stated. A measurable with no source named does not ship. See `CONNECTIONS.md`.
+- **Goals are required from week 2.** A measurable may run goal-less in its first week while the team calibrates. After that, the self-check fails any measurable still missing a goal. A flow count the team only reviews declares its goal as `report`: exempt from status, never exempt from being recorded.
+- **100% goals get a warning, not a veto.** A percent goal set at 100% on a small weekly count means one miss fails the whole week. At setup, warn plainly, show the relevant starter default, record in `metrics.md` that the warning was shown — and the team's number stands.
+- **Facts live in one place.** A fact stated on the V/TO's 1-Year Plan (units under management, say) is canonical there. Other files reference it; they do not restate it. A restatement that disagrees is a conflict to reconcile, flagged by the self-check — never smoothed over.
 - **Prefer leading, activity-based measurables** the team controls this week (messages answered within an hour, cleans completed on time) over lagging outcomes (monthly revenue, profit). A minority of current-state numbers (cash on hand) is fine.
 - **Off-track has a mechanical consequence.** An off-track measurable drops to the Issues List in the same L10. A measurable off track for **3 consecutive weeks automatically becomes an Issue** for IDS — the agent drafts the Issue (see Escalation below); a human approves it.
 - **The Scorecard is not a dashboard.** It is not a place to collect every metric in the business. If a number has no owner, no weekly goal, and no consequence when it misses, it does not belong here.
@@ -52,6 +59,7 @@ If `.eos-agent` is not found, stop and tell the user: "I can't find your EOS dat
 | `templates/scorecard-week.md` | Template for weekly entries |
 | `data/accountability.md` | Accountability Chart (seat owners for ownership validation) |
 | `data/issues/open/` | Where escalated measurables land as Issues (written by `eos-ids`) |
+| `CONNECTIONS.md` | The connections registry: source categories, feed states, the setup connection check |
 
 ### Week Format
 
@@ -73,8 +81,10 @@ For each new measurable, collect:
 
 1. **Name** — what are we measuring? (e.g., "Guest messages answered within 1 hour %")
 2. **Owner** — one person, from a seat on the Accountability Chart
-3. **Weekly goal** — one target number (e.g., "95%", "10", "$50,000")
-4. **Definition** — one sentence: exactly how the number is counted, so two people counting it get the same answer. A measurable without a written definition will drift.
+3. **Type** — `count`, `percent`, `currency`, `yes/no`, or `parts` (numerator and denominator stored as a pair). The type decides what a valid actual looks like; a count field will not accept a ratio.
+4. **Weekly goal** — one target number (e.g., "95%", "10", "$50,000"), or `report` for a flow count the team reviews without pass/fail. If the goal is a percent set at 100%, give the sanity warning now: on a small weekly count, one miss fails the week. Show the starter default if one exists, record in `metrics.md` that the warning was shown, and keep the team's number.
+5. **Definition** — one sentence: exactly how the number is counted, so two people counting it get the same answer. A measurable without a written definition will drift.
+6. **Source and feed state** — run the connection check (below) and record where this number comes from.
 
 #### Step 3: Validate
 
@@ -83,10 +93,22 @@ For each new measurable, collect:
 - **A real number.** Specific and countable, not subjective.
 - **Leading where possible.** If the proposed measurable is a lagging outcome, ask what weekly activity predicts it and whether that activity should be the measurable instead.
 - **Seat alignment.** Cross-reference the owner against `data/accountability.md`. If the measurable falls under a different seat's roles, flag it: "This looks like it belongs to the [Seat] seat. Should [Seat Owner] own it?" A measurable that fits no seat may expose a gap in the Accountability Chart — say so.
+- **Goal present, or week-1 grace noted.** A measurable with no goal is allowed in its first week only; say so out loud and note it, because the self-check will fail it from week 2.
+- **Type fits the count.** If the team describes the number as a ratio ("closed out of opened"), the type is `parts`, not `count` — fix the type now, not when the first ratio lands in a count field.
 
-#### Step 4: Update the File
+#### Step 4: The Connection Check
 
-Add the row to `data/scorecard/metrics.md`. Show the diff before writing; write only after approval.
+For every measurable being defined (and for the whole starter set at setup), walk the company's actual stack — which property management system, which guest-messaging setup, which operations platform, which pricing tool, which accounting system, which sheets already exist (categories in `CONNECTIONS.md`) — and record one source and one feed state per measurable:
+
+- **CONNECTED** — the data comes from that system today (export, sheet, or read). Name the path.
+- **MANUAL** — name the seat owner who enters it and the cadence (e.g., "enters Mondays").
+- **DARK** — the source cannot produce the number yet. Name the **dependency** (what has to happen first) and the **Rock or event that unblocks it**, in the row itself.
+
+A measurable that maps to nothing the company runs is flagged **now, at setup**: the team picks a different measurable, names a manual count, or carries it DARK with the dependency stated. It is never left to surface as a "No data" cell in week 1.
+
+#### Step 5: Update the File
+
+Add the row to `data/scorecard/metrics.md`, including its type, source, and feed state. Show the diff before writing; write only after approval.
 
 ---
 
@@ -104,17 +126,27 @@ Read `data/scorecard/metrics.md` for the measurables, goals, and definitions.
 
 #### Step 3: Collect Values
 
-For each measurable, get the value — from the user, or from a source system the user has connected and pointed you at. Apply the written definition exactly; do not improvise a counting method. If a value isn't available, record it as missing. Never silently skip a measurable and never invent a value.
+For each measurable, get the value — from the user, or from the source its row in `metrics.md` names, by the path its feed state describes. Apply the written definition exactly; do not improvise a counting method. Check the actual against the measurable's type as it arrives: a ratio offered for a `count` measurable is rejected on the spot, with the reason stated and the correct form asked for (the count itself, or retype the measurable as `parts`). Never silently skip a measurable and never invent a value. Two named states cover the honest gaps:
+
+- **Value not recorded** → record the actual as **MISSING**. The week can be drafted, but it cannot be closed, and the draft says so.
+- **Source cannot produce the number yet** (the row's feed state is DARK) → record the actual as **DARK**, copy the dependency onto the week file's Waiting On line, and exclude the row from the week's rollup. Never write "No data" — that phrase hides exactly the information the team needs.
 
 #### Step 4: Calculate Status and Write the Draft Entry
 
-Status is mechanical: actual vs. the weekly goal → `on_track` or `off_track`. The user does not get to override status by opinion; if the goal itself is wrong, that's a Define conversation, not a logging edit.
+Status is mechanical and it is yours to compute, never the user's to type: actual vs. the weekly goal → `on_track` or `off_track` (`missing`, `dark`, or `report` where those states apply). The user does not get to override status by opinion; if the goal itself is wrong, that's a Define conversation, not a logging edit.
 
 Build the weekly file from `templates/scorecard-week.md`:
 
 | Measurable | Owner | Goal | Actual | Status |
 |------------|-------|------|--------|--------|
 | Guest msgs answered ≤1 hr | [Owner] | 95% | 88% | off_track |
+
+Then complete the two mechanical sections before showing the draft:
+
+- **Issues Dropped This Week:** one entry per off-track measurable — name, actual vs. goal. This list is generated, not curated: if a number missed, it is on the list. (The 3-consecutive-weeks escalation to a drafted Issue file still applies on top of it.)
+- **Waiting On:** one line per DARK measurable, with its dependency and unblocking Rock, copied from `metrics.md`.
+
+If any row is MISSING, the draft is labeled **not closable** at the top, naming the missing rows.
 
 #### Step 5: The Explainer (required)
 
@@ -139,7 +171,7 @@ Show the complete weekly entry including the Explainer. Ask: "Save this week's S
 
 #### Step 7: Flag Off-Track Items
 
-List the off-track measurables and note: "These drop to the Issues List in the L10." For any measurable at 3 consecutive off-track weeks, run Escalation (below).
+List the off-track measurables (the same list written into the week file's Issues Dropped section) and note: "These drop to the Issues List in the L10." Name any MISSING rows and what blocks them, and any DARK rows and what they are waiting on. For any measurable at 3 consecutive off-track weeks, run Escalation (below).
 
 ---
 
@@ -167,6 +199,21 @@ Current streak: 3 weeks off track
 - **3+ consecutive weeks off track** → Escalation (below). This is mechanical, not a judgment call.
 - **Declining trend over 4+ weeks**, even while technically on track → flag it.
 - **Off track more than half of the 13 weeks** → the goal may be unrealistic or the problem is systemic. Say which you believe and why, labeled as a hypothesis.
+
+---
+
+### Mode: Self-Check
+
+Use at the end of setup, from the second logged week onward, and any time the user asks. Read `data/scorecard/metrics.md`, the latest week file in `data/scorecard/weeks/`, and `data/vision.md`, and run these six checks mechanically. Report every failure out loud, naming the row — a check that passes silently is fine; a failure never is. The week being checked counts as week 1 if it is the first week ever logged; the goal check (3) applies its grace accordingly.
+
+1. **Status surfaced.** Compute every measurable's status from goal vs. actual yourself. Any measurable that computes off track must be recorded `off_track` in the week file **and** listed in its Issues Dropped section. An off-track number recorded as anything else — or with no status recorded at all — fails, naming each row with its actual vs. goal.
+2. **No missing actuals.** Any row in a logged week with an empty actual fails as MISSING (rows declared DARK are excepted — they carry the DARK state instead). A week with a MISSING row cannot be closed.
+3. **Goals and types.** Past the first logged week, any measurable with no goal fails, naming the row and its owner (a goal of `report` is a declaration, not a gap). Any actual recorded as a ratio in a `count` field fails, with the fix stated: record the count, or retype the measurable as `parts`.
+4. **Feeds and dark rows.** Any measurable with no source named fails as unmapped. Any week value that reads "No data" (or a similar placeholder) on a row that has not declared DARK fails: the row must declare DARK with its dependency named and its unblocking Rock linked, or produce the number. A row declared DARK with no dependency named also fails.
+5. **Goal sanity (warning only).** A `percent` measurable with a goal of 100% whose weekly count is small (fewer than ~20 events behind the percent, when the count is known) earns the warning: one miss makes the whole week off track. State the starter default if one exists, record that the warning was shown, and leave the goal exactly as the team set it.
+6. **Fact conflicts.** Take the measurable facts stated in the V/TO's 1-Year Plan as canonical. Scan the rest of the data files for the same fact restated with a different value. Any disagreement fails, naming the fact, the canonical value, and the restated value — the team reconciles to the canonical value before Rocks are set against it.
+
+Close with the count: "Self-check: N flags" (or "Self-check: clean"). A clean self-check on a fresh starter means the scorecard cannot close a week with a blank, unmapped, or silently dark measurable — that is the point of the exercise.
 
 ---
 

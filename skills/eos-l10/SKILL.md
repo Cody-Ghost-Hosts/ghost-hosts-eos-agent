@@ -4,8 +4,8 @@ description: Use when prepping, running, or capturing a Level 10 (L10) weekly le
 license: MIT
 metadata:
   package: ghost-hosts-eos-agent
-  version: 1.1.0
-  updated: 2026-12-01
+  version: 1.2.0
+  updated: 2026-12-02
 file-access: [data/meetings/l10/, templates/l10-meeting.md, data/scorecard/weeks/, data/rocks/, data/issues/open/, data/todos/, data/accountability.md]
 ---
 
@@ -69,7 +69,7 @@ If `.eos-agent` is not found, stop and tell the user: "I can't find your EOS dat
 
 Build the pre-read so the meeting starts at speed:
 
-1. **Scorecard pre-read:** latest week's table with status, plus the Explainer notes from `eos-scorecard` for anything off track or materially moved.
+1. **Scorecard pre-read:** latest week's table with status, its Issues Dropped list (the off-track measurables, generated mechanically — they seed today's Issues List) and its Waiting On line (dark measurables and what they are waiting on), plus the Explainer notes from `eos-scorecard` for anything off track or materially moved. A week file marked not closable (MISSING rows) is itself a headline: name it before the Scorecard segment starts.
 2. **Rock pre-read:** status table with each Rock's "needed this week" line (from `eos-rocks` Tracking mode).
 3. **To-Do pre-read:** last L10's To-Dos, marked done/not done where the data already shows it.
 4. **IDS pre-read — the root-cause first pass:** for the likely top Issues (highest priority, oldest, anything escalated from the Scorecard), attach the drafted 5 Whys from the issue file (`root_cause_status: draft`) so owners walk in with something to confirm or correct, not a blank page. Flag any draft that has sat unconfirmed for 2+ meetings.

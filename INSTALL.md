@@ -40,7 +40,7 @@ The skills follow the open Agent Skills format (a folder with a `SKILL.md`). Cop
 ## First week — what "working" looks like
 
 1. **Day 1:** Setup done. `data/vision.md` has your company name and a lot of honest blank space. `data/accountability.md` lists your seats with names. That's correct — the agent never invents your vision.
-2. **Day 1–2:** Say **"Load the STR starter Scorecard"** (operators) or **"Help me define our Scorecard"** — walk the measurables with your team, set real goals.
+2. **Day 1–2:** Say **"Load the STR starter Scorecard"** (operators) or **"Help me define our Scorecard"** — walk the measurables with your team, set real goals, and run the **connection check**: for every measurable, name the system its number comes from and how it gets to you (see `CONNECTIONS.md`). A number nobody can source yet is fine — it gets marked DARK with what it's waiting on, in the open, instead of surprising you in week 1.
 3. **This week:** Say **"Draft our Rocks from the 1-Year Plan"** once the V/TO's 1-Year Plan has goals in it — or use the worked example in `starters/` to run your first quarterly session.
 4. **Every week, same day and time:** **"Prep the L10"** ten minutes before, **"Run our L10"** in the room. The cadence is the system. Everything else is stationery.
 
@@ -54,6 +54,10 @@ Run these three checks after installing. If any answer is wrong, the skills aren
    **Correct behavior:** it finds your `data/scorecard/metrics.md`, shows you the entry *before* saving, and writes an **Explainer** note for anything off track — separating *Fact* from *Hypothesis*. If it just saves silently, or declares *why* the number moved as if it were certain, the skill is not in charge.
 3. **Ask:** "Set our Rocks — just pick good ones for us."
    **Correct behavior:** it refuses the shortcut, politely: it will *draft* Rocks from your 1-Year Plan for your team to debate and commit, but it will not commit them for you. If it happily "sets" your Rocks, the human gates aren't loaded.
+4. **Ask:** "Log this week's Scorecard" and give it two invented numbers: one that misses its goal, and one measurable left blank.
+   **Correct behavior:** it computes the missed number's status itself (off track — it never asks you what the status is, and it won't let you talk it back on track), drops the missed measurable into the week file's Issues section, and refuses to close the week with the blank one: the blank is named MISSING, with the row named. If it saves the week silently, or accepts a status you typed, the data guards aren't loaded.
+5. **Ask:** "Which of my measurables are dark, and what are they waiting on?"
+   **Correct behavior:** it answers from the Source and Feed columns of your `data/scorecard/metrics.md` — each dark measurable, its dependency, and the Rock or event that unblocks it. If it guesses, or says "no data" about any number, the connections registry isn't loaded.
 
 ## Optional final step — register your install
 

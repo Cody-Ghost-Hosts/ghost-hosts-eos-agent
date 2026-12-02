@@ -7,11 +7,25 @@ date: "{{date}}"
 
 *Logged: {{date}}*
 
+*Status is computed by the agent from Goal vs. Actual — never typed by hand. Values: `on_track`, `off_track`, `missing` (no actual recorded — the week cannot close), `dark` (source cannot produce the number yet — see Waiting On; excluded from the rollup), `report` (flow count, reviewed not pass/failed).*
+
 | Measurable | Owner | Goal | Actual | Status |
 |------------|-------|------|--------|--------|
 | [Measurable 1] | [Name] | [goal] | [actual] | on_track |
 | [Measurable 2] | [Name] | [goal] | [actual] | off_track |
-| [Measurable 3] | [Name] | [goal] | [actual] | on_track |
+| [Measurable 3] | [Name] | [goal] | DARK | dark |
+
+## Waiting On (dark measurables)
+
+*One line per dark measurable: what it is waiting on and what unblocks it, copied from its row in `data/scorecard/metrics.md`. Dark measurables are excluded from the on/off-track count for the week.*
+
+- [Measurable] — DARK: waiting on [dependency]; unblocks: [Rock or event]
+
+## Issues Dropped This Week
+
+*Generated mechanically: every off-track measurable lands here the week it misses, so the L10 works it instead of the number sitting in the table. The 3-consecutive-weeks escalation to a drafted Issue file still applies on top of this list.*
+
+- [Measurable] — [actual] vs [goal] goal (off track)
 
 ## Explainer
 
@@ -25,6 +39,6 @@ date: "{{date}}"
 
 ## Notes
 
-*Off-track items dropped to the Issues List, escalations drafted, anything else the owner wants on record.*
+*Escalations drafted, anything else the owner wants on record.*
 
 - [Note]

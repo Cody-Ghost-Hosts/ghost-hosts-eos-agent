@@ -4,8 +4,8 @@ description: Use when setting, drafting, tracking, or scoring quarterly Rocks
 license: MIT
 metadata:
   package: ghost-hosts-eos-agent
-  version: 1.1.0
-  updated: 2026-12-01
+  version: 1.2.0
+  updated: 2026-12-02
 file-access: [data/rocks/, templates/rock.md, data/vision.md, data/accountability.md]
 ---
 

@@ -9,6 +9,8 @@ Built by **Get Ghost Hosts LLC**, adapted from Brad Feld's open-source [CEOS](ht
 - **The Explainer.** When the agent logs your Scorecard, it also writes — in plain English — what moved, what the data proves (*Fact*), and what it believes caused the move (*Hypothesis*, labeled as a hypothesis). You stop reading numbers and start reading meaning.
 - **Root-cause first pass.** Off-track numbers and new Issues arrive at your L10 with a drafted 5 Whys already attached, built from your own data. Your team confirms or corrects it in the room. The agent drafts; it never declares.
 - **Rocks that say what they need.** Every Rock is tracked weekly with one line — *what's needed this week to move this forward* — so a stalled Rock announces itself before the quarter does.
+- **Data guards.** Status is computed from goal vs. actual, never typed by hand — and an off-track number drops into the week's Issues list automatically, the week it misses. A blank is never silent: an unrecorded number is named MISSING and blocks the week from closing, and a number whose source can't produce it yet is named DARK, with its dependency stated. Measurables are typed (a ratio can't hide in a count field), goals are required from week 2, a 100% goal on a small weekly count earns a plain warning at setup, and a fact lives in exactly one place — the V/TO — with restatements that disagree flagged as conflicts. A six-point self-check enforces all of it, mechanically, naming the row.
+- **A connections registry.** Every measurable names the system its number comes from and how it gets here — CONNECTED, MANUAL on a named cadence, or DARK waiting on a named dependency (`CONNECTIONS.md`). Setup walks the operator's actual stack and maps every measurable before week 1, so a number that can't exist yet is a known state with an unblocking Rock attached, not a "No data" surprise.
 - **Human gates, in writing, in every skill.** The agent never commits a Rock, never makes the Solve decision in IDS, never judges a person's fit for a seat, and never writes to any outside system. It prepares, pulls, flags, drafts, and formats. People decide. That is not a limitation of this package; it is what EOS is.
 
 > This is an independent open-source project. It is **not affiliated with or endorsed by EOS Worldwide**. EOS®, Entrepreneurial Operating System®, Level 10 Meeting™, and Vision/Traction Organizer® are trademarks of EOS Worldwide. If you want a certified Implementer, hire one — this package makes a good one (or a good self-implementation) faster, it doesn't replace the humans.
@@ -55,11 +57,11 @@ Your `data/` folder holds your strategy, your numbers, and your people's commitm
 
 ## Roadmap (not shipped — deliberately)
 
-Nothing in this package is a placeholder. These are **not built yet** and are listed here instead of shipped as empty skills: Quarterly and Annual planning-session facilitation; a People Analyzer skill (evaluations are human judgments — the agent's role there needs more care than a v1 should claim); a read-only HTML dashboard; connectors that fetch Scorecard numbers from source systems automatically (today you or your existing tools supply the numbers; the definitions are written so a connector can apply them later).
+Nothing in this package is a placeholder. These are **not built yet** and are listed here instead of shipped as empty skills: Quarterly and Annual planning-session facilitation; a People Analyzer skill (evaluations are human judgments — the agent's role there needs more care than a v1 should claim); a read-only HTML dashboard; connectors that fetch Scorecard numbers from source systems automatically (the connections registry in `CONNECTIONS.md` now names every measurable's source and feed state, and you or your existing tools supply the numbers; the definitions are written so a connector can apply them later).
 
 ## Version
 
-Current version: **1.1.0** — see `VERSION` and `CHANGELOG.md`. This package is versioned so improvements are visible over time; check the changelog before upgrading, and keep your `data/` folder when you do (upgrades replace `skills/` and `templates/`, never your data).
+Current version: **1.2.0** — see `VERSION` and `CHANGELOG.md`. This package is versioned so improvements are visible over time; check the changelog before upgrading, and keep your `data/` folder when you do (upgrades replace `skills/` and `templates/`, never your data).
 
 ## License and credits
 

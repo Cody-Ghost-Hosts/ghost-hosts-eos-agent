@@ -12,6 +12,7 @@ ghost-hosts-eos-agent/
 ├── REPO-MAP.md          This file
 ├── INSTALL.md           Non-developer install (3 paths) + self-check
 ├── REGISTRY.md          Opt-in install registration — the deal, in plain English
+├── CONNECTIONS.md       Connections registry — source categories, feed states, the setup connection check
 ├── CHANGELOG.md         Visible history of improvements, by version
 ├── VERSION              Current package version (single line, machine-readable)
 ├── LICENSE · NOTICE.md  MIT license (Brad Feld + Get Ghost Hosts) and credits
@@ -62,9 +63,9 @@ One writer per file family — that's the rule that keeps a single source of tru
 
 | Skill | Writes (owns) | Reads for context |
 |-------|---------------|-------------------|
-| `eos-vto` | `data/vision.md`; in Setup mode, also seeds `data/accountability.md`, `data/rocks/YYYY-QN/`, and (for STR operators) `data/scorecard/metrics.md` from `starters/` | `templates/vision.md`, `data/accountability.md`, `data/rocks/` (alignment checks) |
+| `eos-vto` | `data/vision.md`; in Setup mode, also seeds `data/accountability.md`, `data/rocks/YYYY-QN/`, and (for STR operators) `data/scorecard/metrics.md` from `starters/` | `templates/vision.md`, `data/accountability.md`, `data/rocks/` (alignment checks), `CONNECTIONS.md` (setup connection check) |
 | `eos-accountability` | `data/accountability.md` | `templates/accountability.md`, `data/people/` |
-| `eos-scorecard` | `data/scorecard/metrics.md`, `data/scorecard/weeks/`; drafts escalation Issues into `data/issues/open/` | `templates/scorecard-metrics.md`, `templates/scorecard-week.md`, `data/accountability.md` |
+| `eos-scorecard` | `data/scorecard/metrics.md`, `data/scorecard/weeks/`; drafts escalation Issues into `data/issues/open/` | `templates/scorecard-metrics.md`, `templates/scorecard-week.md`, `data/accountability.md`, `CONNECTIONS.md`, `data/vision.md` (self-check fact conflicts) |
 | `eos-rocks` | `data/rocks/` | `templates/rock.md`, `data/vision.md` (1-Year Plan trace), `data/accountability.md` |
 | `eos-l10` | `data/meetings/l10/` | `templates/l10-meeting.md`, `data/scorecard/weeks/`, `data/rocks/`, `data/issues/open/`, `data/todos/`, `data/accountability.md` |
 | `eos-ids` | `data/issues/open/`, `data/issues/solved/` | `templates/issue.md`, `data/vision.md` (long-term issues list), `data/todos/` |
@@ -92,7 +93,11 @@ VISION & STRUCTURE (working sessions, human-led, agent-drafted)
         │
 WEEKLY CYCLE (the heartbeat — repeats every week of the quarter)
   → eos-scorecard logs the week's 5–15 measurables (one owner, one goal each)
+      → status is computed from goal vs. actual; off-track drops into the
+        week file's Issues Dropped list; blanks are MISSING (week cannot
+        close); un-producible numbers are DARK with their dependency named
       → the Explainer writes Fact vs. Hypothesis for anything off track
+      → the self-check runs the six data guards (from week 2 onward)
       → 3 consecutive off-track weeks → drafted Issue escalates automatically
   → eos-l10 Prep: pre-read = Scorecard + Rock "needed this week" lines
       + open Issues with DRAFT root causes attached
@@ -127,7 +132,7 @@ description: Use when …        # trigger phrasing — when the agent should re
 license: MIT
 metadata:
   package: ghost-hosts-eos-agent
-  version: 1.1.0               # package version this skill shipped in
+  version: 1.2.0               # package version this skill shipped in
   updated: 2026-12-01
 file-access: [data/scorecard/, templates/scorecard-week.md, …]  # declared read/write scope
 ---
@@ -144,10 +149,10 @@ State lives in YAML frontmatter; narrative lives in the markdown body. Field nam
 | Rock (`data/rocks/YYYY-QN/*.md`) | `id`, `title`, `owner`, `quarter`, `status` (on_track / off_track / complete / not_done / dropped), `created`, `due`, `needs_this_week`, optional `milestones[]` (title / due / status). Body carries the measurable outcome and the **Traces To** 1-Year Plan goal. |
 | Issue (`data/issues/open|solved/*.md`) | `id`, `title`, `priority` (1–5), `category` (people / process / data / vision / traction), `ids_stage` (identified / discussed / solved), `created`, `root_cause_status` (**draft** = agent-proposed, **confirmed** = humans agreed — nothing downstream may treat a draft as settled). |
 | To-Do (`data/todos/*.md`) | `id`, `title`, `owner`, `due`, `status` (open / complete), `source` (l10 / ids / quarterly / adhoc), `created`, `completed_on`. |
-| Scorecard week (`data/scorecard/weeks/YYYY-WNN.md`) | `week`, `date`. Body: the measurables table (Measurable · Owner · Goal · Actual · Status) plus the **Explainer** section — Fact / Hypothesis / So what per off-track or materially moved measurable. |
+| Scorecard week (`data/scorecard/weeks/YYYY-WNN.md`) | `week`, `date`. Body: the measurables table (Measurable · Owner · Goal · Actual · Status) plus the **Explainer** section — Fact / Hypothesis / So what per off-track or materially moved measurable. Status is **computed** by the agent from Goal vs. Actual (never typed): `on_track` / `off_track` / `missing` (no actual; the week cannot close) / `dark` (source cannot produce it yet; excluded from the rollup) / `report` (flow count). Two mechanical sections follow the table: **Issues Dropped This Week** (every off-track measurable, generated) and **Waiting On** (every dark measurable with its dependency and unblocking Rock). |
 | L10 meeting (`data/meetings/l10/YYYY-MM-DD.md`) | `date`, `attendees`, `rating` (1–10, set by the team at Conclude). |
-| Scorecard definitions (`data/scorecard/metrics.md`) | Table format, no frontmatter: each measurable has one owner (a seat from the Accountability Chart), one weekly goal (a number, never a range), and a written definition. |
-| V/TO (`data/vision.md`) & Chart (`data/accountability.md`) | Document format, no frontmatter: headed sections per the Eight Questions / per seat, with a "Last updated" date line the owning skill maintains. |
+| Scorecard definitions (`data/scorecard/metrics.md`) | Table format, no frontmatter: each measurable has one owner (a seat from the Accountability Chart), one **type** (`count` / `percent` / `currency` / `yes/no` / `parts` — a pair stored as numerator + denominator), one weekly goal (a number, never a range; `report` for a flow count), a **written definition**, and a **source + feed state**: one named source system (categories in `CONNECTIONS.md`) and CONNECTED, MANUAL (owner + cadence), or DARK (dependency + unblocking Rock named in the row). |
+| V/TO (`data/vision.md`) & Chart (`data/accountability.md`) | Document format, no frontmatter: headed sections per the Eight Questions / per seat, with a "Last updated" date line the owning skill maintains. The V/TO's 1-Year Plan measurables are **canonical facts**: other files reference them and never restate them with a different value; the Scorecard self-check flags disagreements. |
 
 A connector that later fetches Scorecard numbers automatically (roadmap, not shipped) writes against the Scorecard week contract above and the definitions in `metrics.md` — the definitions were written to be applied mechanically.
 
@@ -157,7 +162,7 @@ The file `.eos-agent` at the package root marks a **data root**. Skills search u
 
 ```
 package: ghost-hosts-eos-agent
-version: 1.1.0
+version: 1.2.0
 marker: …
 ```
 

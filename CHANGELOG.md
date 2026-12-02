@@ -2,6 +2,25 @@
 
 All notable changes to the Ghost Hosts EOS Agent. Versions follow semantic versioning: the package improves over time, and this file is the visible record of that.
 
+## [1.2.0] — 2026-12-02
+
+*Built from the first live install's field review: an operator ran v1.1.0 for a real week, and every change below answers a specific thing that week exposed. The data contract gains columns and states; it does not change shape, and no client data is in this release — the field case behind it is anonymized to seats and system categories.*
+
+### Added
+- **Data guards on the Scorecard** (in `eos-scorecard`, the templates, and the STR starter):
+  - **Computed status.** The agent calculates on/off track from goal vs. actual; a status is never accepted as typed text, and a recorded status that disagrees with the computed one is flagged. Every off-track measurable is written into the week file's new **Issues Dropped This Week** section automatically, the week it misses (the 3-consecutive-weeks escalation to a drafted Issue is unchanged, on top of it).
+  - **No silent blanks.** An unrecorded actual is the named state **MISSING** and blocks the week from closing; a number whose source cannot produce it yet is **DARK** — shown as DARK with its dependency, listed on the week's new **Waiting On** line, and excluded from the rollup. "No data" is no longer a state anything is allowed to be in.
+  - **Typed measurables.** Every measurable declares `count`, `percent`, `currency`, `yes/no`, or `parts` (numerator + denominator stored, displayed computed). A ratio typed into a count field is rejected with the reason stated.
+  - **Goals required from week 2**, with a one-week calibration grace; flow counts declare `report` instead.
+  - **Goal sanity warning.** A percent goal of 100% on a small weekly count earns a plain warning at setup (starter default shown, warning recorded as shown); the team's number stands.
+  - **One source of truth per fact.** The V/TO's 1-Year Plan measurables are canonical; other files reference them, and a restatement that disagrees is flagged as a conflict to reconcile before Rocks are set against it.
+- **Connections registry** (`CONNECTIONS.md`): every measurable names a source system (by category — property management system, guest-messaging platform, operations platform, pricing tool, accounting system, a named spreadsheet, manual entry) and a feed state: CONNECTED, MANUAL (named owner, named cadence), or DARK (dependency named, unblocking Rock linked). Setup in `eos-vto` now ends with a **connection check** over the operator's actual stack, so an unmappable measurable is decided at setup instead of discovered in week 1. Stated plainly in the file: connections in this version are named and checked by hand — nothing is auto-fetched, and no measurable is presented as auto-fed until it is.
+- **Self-check mode** in `eos-scorecard`: six mechanical checks (status surfaced, no missing actuals, goals and types, feeds and dark rows, goal sanity, fact conflicts), each failing loud with the row named. `INSTALL.md`'s self-check gains two questions that prove the guards and the registry are loaded.
+- The L10 pre-read now carries the week file's Issues Dropped list and Waiting On line, and names a not-closable week as a headline.
+
+### Notes
+- Everything in this release ships as template material — skill instructions, templates, and registry documents that the operator's own AI tool reads and applies inside their own setup. There is no hosted component and no runtime dependency on Ghost Hosts infrastructure, same as every prior release.
+
 ## [1.1.0] — 2026-12-01
 
 ### Added

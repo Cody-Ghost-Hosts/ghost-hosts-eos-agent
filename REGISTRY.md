@@ -5,7 +5,7 @@
 ## Why register
 
 - **Update notices.** When a new version ships — better skills, corrected method, new starters — registered users hear about it. Unregistered installs never check in, so we can't reach them.
-- **Help that knows your version.** If something behaves oddly, "I'm on 1.1.0" is the first thing that makes support fast. The registration records your version once; the `VERSION` file in your copy tells you if it's changed since.
+- **Help that knows your version.** If something behaves oddly, "I'm on 1.2.0" is the first thing that makes support fast. The registration records your version once; the `VERSION` file in your copy tells you if it's changed since.
 - **A say in the roadmap.** The roadmap (see `README.md`) gets built in the order real users ask for things. Registered users are the ones we can ask.
 
 ## What we collect

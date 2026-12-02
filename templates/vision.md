@@ -80,6 +80,8 @@
   - [Key metric 1]: [target]
   - [Key metric 2]: [target]
 
+*The numbers in this Measurables list are canonical facts — the single source of truth for each one. Every other file references them; no file restates one with its own value. A restatement that disagrees is a conflict: the Scorecard self-check flags it, and Rocks are not set against a conflicted fact until the team reconciles it here.*
+
 **Goals for the year (3–7, SMART):**
 1. [Specific, measurable goal]
 2. [Specific, measurable goal]
