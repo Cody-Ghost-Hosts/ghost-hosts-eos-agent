@@ -11,14 +11,14 @@ body:
     id: name
     attributes:
       label: Your name
-      placeholder: e.g., Ramin Roudi
+      placeholder: e.g., Your name
     validations:
       required: true
   - type: input
     id: company
     attributes:
       label: Company
-      placeholder: e.g., Sway Vacation Rental Management
+      placeholder: e.g., Your company name
     validations:
       required: true
   - type: input
@@ -33,8 +33,8 @@ body:
     id: version
     attributes:
       label: Package version
-      description: Open the VERSION file in your copy of the package and copy the number exactly (for example, 1.1.0). If you installed from a zip or a folder someone sent you, VERSION is in the package root, next to README.md.
-      placeholder: e.g., 1.1.0
+      description: Open the VERSION file in your copy of the package and copy the number exactly (for example, 1.2.0). If you installed from a zip or a folder someone sent you, VERSION is in the package root, next to README.md.
+      placeholder: e.g., 1.2.0
     validations:
       required: true
   - type: textarea

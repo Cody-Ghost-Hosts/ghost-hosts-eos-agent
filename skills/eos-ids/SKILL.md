@@ -100,7 +100,7 @@ Short title, plus the "Who, Who, One Sentence" statement.
 
 1. Take the stated problem as given. Do not argue with it.
 2. Draft a **5 Whys chain**: ask "why is that happening?" of each answer, 3–5 rounds, using only evidence available in the data (Scorecard trends, Rock notes, prior Issues, To-Do completion patterns). Where evidence runs out, mark the link `unverified`.
-3. Land on a **draft root cause** — one sentence, a controllable cause, not a person-blame ("no checklist exists" is a cause; "Maria is careless" is not).
+3. Land on a **draft root cause** — one sentence, a controllable cause, not a person-blame ("no checklist exists" is a cause; "the cleaner is careless" is not).
 4. Write it into the issue file's Identify section, clearly headed **DRAFT — for the owner to confirm or correct**, and set `root_cause_status: draft`.
 
 In the meeting, the owner/team walks the chain: confirm it, correct a link, or replace it. When they agree on the real issue, update the file and set `root_cause_status: confirmed`.

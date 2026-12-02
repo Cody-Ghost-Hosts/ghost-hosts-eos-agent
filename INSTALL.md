@@ -23,7 +23,7 @@ Seven small instruction files ("skills") that teach Claude how to run your EOS p
 
 ## Path B — Claude Project (claude.ai, no code at all)
 
-1. Create a new Project at claude.ai and name it after your company (e.g., "Sway — EOS").
+1. Create a new Project at claude.ai and name it after your company (e.g., "Your Company — EOS").
 2. Upload the seven `SKILL.md` files (they're inside the `skills/` folder, one per subfolder) to the Project's knowledge/files, along with the files from `templates/` and `starters/`.
 3. Upload the `data/` folder's files too (`vision.md`, `accountability.md`, `scorecard/metrics.md`, and `data/README.md`) — these are the live documents the agent will maintain. In a Project, the agent will show you updated file contents to paste back; in Claude Code it writes them directly after your approval.
 4. In the Project's custom instructions, paste this one line:
